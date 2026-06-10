@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Guardianes de las Emociones PRO</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial;
+    background: linear-gradient(to bottom, #a0e9ff, #fff3b0);
+    text-align:center;
+}
+
+header{
+    background:#6a0dad;
+    color:white;
+    padding:15px;
+    font-size:22px;
+}
+
+#game{
+    max-width:750px;
+    margin:20px auto;
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+#story{
+    font-size:14px;
+    color:#444;
+    margin-bottom:10px;
+}
+
+#level{
+    font-weight:bold;
+    color:#6a0dad;
+}
+
+#character{
+    font-size:100px;
+    margin:10px;
+}
+
+.btn{
+    font-size:45px;
+    margin:8px;
+    padding:10px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+}
+
+#message{
+    font-weight:bold;
+    margin-top:10px;
+}
+
+#stars{
+    color:gold;
+    font-size:20px;
+}
+
+#bar{
+    width:100%;
+    background:#ddd;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+#progress{
+    height:20px;
+    width:0%;
+    background:#6a0dad;
+    border-radius:10px;
+}
+
+#end{
+    display:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>🏰 Guardianes de las Emociones PRO</header>
+
+<div id="game">
+
+<!-- INICIO -->
+<div id="start">
+
+<h3>🌟 Historia del Reino Mágico</h3>
+
+<p id="story">
+En un reino mágico las emociones desaparecieron de los rostros.  
+La princesa y su monstruo amigable necesitan exploradores para recuperarlas.  
+Tu misión es identificar emociones y salvar el reino.
+</p>
+
+<button class="btn" onclick="start()">▶ JUGAR</button>
+
+</div>
+
+<!-- JUEGO -->
+<div id="play" style="display:none;">
+
+<div id="level">Misión 1 de 4</div>
+
+<div id="character">😊</div>
+
+<p>Selecciona la emoción correcta</p>
+
+<button class="btn" onclick="check('feliz')">😊</button>
+<button class="btn" onclick="check('triste')">😢</button>
+<button class="btn" onclick="check('enojado')">😠</button>
+<button class="btn" onclick="check('sorprendido')">😲</button>
+
+<p id="message"></p>
+
+<p id="stars">⭐ Puntos mágicos: 0</p>
+
+<div id="bar">
+<div id="progress"></div>
+</div>
+
+</div>
+
+<!-- FINAL -->
+<div id="end">
+<h2>🎉 ¡Reino Restaurado!</h2>
+
+<h1>🏆 GUARDIANES DE LAS EMOCIONES 🏆</h1>
+
+<p id="result"></p>
+
+<button class="btn" onclick="location.reload()">🔁 Jugar otra vez</button>
+</div>
+
+</div>
+
+<script>
+
+let emotions = [
+{e:"😊", n:"feliz"},
+{e:"😢", n:"triste"},
+{e:"😠", n:"enojado"},
+{e:"😲", n:"sorprendido"}
+];
+
+let i=0;
+let points=0;
+
+function start(){
+document.getElementById("start").style.display="none";
+document.getElementById("play").style.display="block";
+load();
+}
+
+function load(){
+
+if(i>=emotions.length){
+end();
+return;
+}
+
+document.getElementById("character").innerText = emotions[i].e;
+document.getElementById("level").innerText = "Misión " + (i+1) + " de 4";
+}
+
+function check(ans){
+
+if(ans === emotions[i].n){
+points++;
+document.getElementById("message").innerText="✨ ¡Correcto! emoción recuperada";
+} else {
+document.getElementById("message").innerText="🤔 Intenta otra vez";
+return;
+}
+
+document.getElementById("stars").innerText="⭐ Puntos mágicos: " + points;
+
+let percent = ((i+1)/emotions.length)*100;
+document.getElementById("progress").style.width = percent + "%";
+
+setTimeout(()=>{
+i++;
+load();
+document.getElementById("message").innerText="";
+},1000);
+}
+
+function end(){
+document.getElementById("play").style.display="none";
+document.getElementById("end").style.display="block";
+
+document.getElementById("result").innerText =
+"Obtuviste " + points + " emociones recuperadas del Reino Mágico";
+}
+
+</script>
+
+</body>
+</html>
